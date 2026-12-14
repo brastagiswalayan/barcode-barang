@@ -140,7 +140,7 @@
     #thermal-label {
       background: #ffffff;
       color: #000000;
-      width: 58mm; /* Default 58mm, bisa diubah ke 80mm */
+      width: 58mm;
       padding: 3mm 2.5mm;
       border: 1px dashed #94a3b8;
       font-family: Arial, Helvetica, sans-serif;
@@ -238,7 +238,7 @@
     </h1>
 
     <label for="api-url">URL Web App Google Apps Script</label>
-    <input type="url" id="api-url" placeholder="https://script.google.com/macros/s/AKfycbwyhBkx9-Ec5YHRLRJrbLDAZJaeqXbr5fmFoQsrbkaV3uzN0bKjP1cP-A_laT8bjuiHxA/exec">
+    <input type="url" id="api-url" value="https://script.google.com/macros/s/AKfycbwyhBkx9-Ec5YHRLRJrbLDAZJaeqXbr5fmFoQsrbkaV3uzN0bKjP1cP-A_laT8bjuiHxA/exec" placeholder="https://script.google.com/macros/s/.../exec">
 
     <div class="btn-group">
       <select id="paper-size" onchange="updatePaperSize()" style="margin-bottom:0; flex: 0.9;">
@@ -297,18 +297,21 @@
 </div>
 
 <script>
+  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbwyhBkx9-Ec5YHRLRJrbLDAZJaeqXbr5fmFoQsrbkaV3uzN0bKjP1cP-A_laT8bjuiHxA/exec";
   let cachedItems = [];
   let selectedItem = null;
   let html5QrCode = null;
 
   // Muat konfigurasi tersimpan saat halaman dibuka
-  window.onload = () => {
-    const savedUrl = localStorage.getItem("gs_api_url");
+  window.onload = async () => {
+    const savedUrl = localStorage.getItem("gs_api_url") || DEFAULT_API_URL;
     const savedPaper = localStorage.getItem("thermal_paper_size") || "58mm";
     const savedStore = localStorage.getItem("store_header_name") || "BRASTAGI SWALAYAN";
     const savedData = localStorage.getItem("cached_barang");
 
-    if (savedUrl) document.getElementById("api-url").value = savedUrl;
+    document.getElementById("api-url").value = savedUrl;
+    localStorage.setItem("gs_api_url", savedUrl);
+
     document.getElementById("paper-size").value = savedPaper;
     document.getElementById("store-name").value = savedStore;
     updatePaperSize();
@@ -316,6 +319,8 @@
     if (savedData) {
       cachedItems = JSON.parse(savedData);
       updateBadge(true, `${cachedItems.length} Barang (Offline Ready)`);
+    } else {
+      await syncDatabase();
     }
   };
 
@@ -333,7 +338,7 @@
 
   // Ambil seluruh database dari Google Sheet ke memori HP agar scan instan
   async function syncDatabase() {
-    const url = document.getElementById("api-url").value.trim();
+    const url = (document.getElementById("api-url").value || DEFAULT_API_URL).trim();
     if (!url) {
       alert("Masukkan URL Web App Google Apps Script terlebih dahulu.");
       return;
@@ -371,7 +376,6 @@
 
     if (cachedItems.length > 0) {
       const qLower = q.toLowerCase();
-      // Cek kecocokan barcode persis dulu
       const exactMatch = cachedItems.find(item => item.barcode.toLowerCase() === qLower);
       if (exactMatch) {
         selectItem(exactMatch);
@@ -379,15 +383,13 @@
         return;
       }
 
-      // Cari berdasarkan potongan nama atau barcode
       const matches = cachedItems
         .filter(item => item.barcode.toLowerCase().includes(qLower) || item.nama.toLowerCase().includes(qLower))
         .slice(0, 15);
 
       renderSearchResults(matches);
     } else if (event && event.key === "Enter") {
-      // Jika belum sync offline, tembak API langsung saat tekan Enter
-      const url = document.getElementById("api-url").value.trim();
+      const url = (document.getElementById("api-url").value || DEFAULT_API_URL).trim();
       if (!url) return alert("Isi URL Web App dulu.");
       const res = await fetch(`${url}?action=search&q=${encodeURIComponent(q)}`);
       const json = await res.json();
@@ -406,10 +408,11 @@
       return;
     }
 
-    resultsDiv.innerHTML = items.map((item, idx) => {
+    resultsDiv.innerHTML = items.map((item) => {
       const hargaTampil = item.harga_promo > 0 ? item.harga_promo : item.harga_normal;
+      const safeItem = JSON.stringify(item).replace(/'/g, "&apos;");
       return `
-        <div class="result-item" onclick='selectItem(${JSON.stringify(item).replace(/'/g, "&apos;")})'>
+        <div class="result-item" onclick='selectItem(${safeItem})'>
           <div>
             <div style="font-weight:600; font-size:14px;">${item.nama}</div>
             <div style="font-size:12px; color:#64748b;">${item.barcode}</div>
