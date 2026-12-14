@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Scanner & Cetak Label Harga (Direct Bluetooth)</title>
+  <title>Scanner & Cetak Label Harga - BluePrint ECO 58</title>
   <!-- Library Scan Barcode Kamera (html5-qrcode) -->
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
   <style>
@@ -16,7 +16,7 @@
       --muted: #64748b;
       --border: #cbd5e1;
       --danger: #dc2626;
-      --bt: #2563eb;
+      --bt: #1d4ed8;
     }
 
     * {
@@ -113,7 +113,7 @@
     .btn-secondary { background: #e2e8f0; color: var(--text); }
     .btn-danger { background: var(--danger); color: white; }
     .btn-bt { background: var(--bt); color: white; font-size: 15px; padding: 13px; }
-    .btn-bt-connect { background: #1e40af; color: white; }
+    .btn-bt-connect { background: #1e3a8a; color: white; }
 
     #reader {
       width: 100%;
@@ -137,7 +137,7 @@
 
     .result-item:hover { background: #f8fafc; }
 
-    /* Area Preview Label Thermal */
+    /* Area Preview Label Thermal 58mm */
     .preview-wrapper {
       background: #e2e8f0;
       padding: 14px;
@@ -212,7 +212,7 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 6px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .hidden { display: none !important; }
@@ -236,15 +236,15 @@
 <body>
 
 <div class="container">
-  <!-- Koneksi Printer Bluetooth & Database -->
+  <!-- Koneksi Printer BluePrint ECO 58 & Database -->
   <div class="card">
     <h1>
-      <span>Label Harga Thermal</span>
+      <span>BluePrint ECO 58</span>
       <span id="bt-status" class="badge">BT Terputus</span>
     </h1>
 
     <div class="btn-group">
-      <button id="btn-connect-bt" class="btn-bt-connect" onclick="connectBluetoothPrinter()">Hubungkan Printer BT</button>
+      <button id="btn-connect-bt" class="btn-bt-connect" onclick="connectBlueprintPrinter()">Hubungkan BluePrint BT</button>
       <button id="btn-disconnect-bt" class="btn-danger hidden" onclick="disconnectBluetoothPrinter()">Putuskan BT</button>
     </div>
 
@@ -255,7 +255,7 @@
 
     <div class="btn-group">
       <select id="paper-size" onchange="updatePaperSize()" style="margin-bottom:0; flex: 0.85;">
-        <option value="58mm">Kertas 58mm</option>
+        <option value="58mm">Kertas 58mm (ECO 58)</option>
         <option value="80mm">Kertas 80mm</option>
       </select>
       <button class="btn-primary" onclick="syncDatabase()">Sync Data Sheet</button>
@@ -289,7 +289,7 @@
 
   <!-- Preview & Tombol Cetak -->
   <div id="preview-card" class="card hidden">
-    <label>Preview Hasil Cetak Thermal</label>
+    <label>Preview Hasil Cetak Thermal (58mm)</label>
     <div class="preview-wrapper">
       <div id="thermal-label">
         <div class="lbl-store">
@@ -310,13 +310,13 @@
     </div>
 
     <div class="btn-group" style="margin-top: 12px; margin-bottom: 6px;">
-      <button class="btn-bt" onclick="printDirectBluetooth()">Cetak Langsung Bluetooth (Tanpa Watermark)</button>
+      <button class="btn-bt" onclick="printDirectBlueprint()">Print Langsung BluePrint BT</button>
     </div>
     <div class="btn-group" style="margin-bottom: 0;">
-      <button class="btn-secondary" onclick="window.print()" style="font-size:12px; padding:8px;">Cetak via Dialog Sistem Android</button>
+      <button class="btn-secondary" onclick="window.print()" style="font-size:12px; padding:8px;">Print via Dialog Sistem Android</button>
     </div>
     <div class="hint-text">
-      * Pastikan Bluetooth & Lokasi (GPS) aktif di Android sebelum menekan <b>Hubungkan Printer BT</b>.
+      * Pastikan Bluetooth & Lokasi (GPS) HP aktif. Tekan <b>Hubungkan BluePrint BT</b> dan pilih perangkat BluePrint ECO 58.
     </div>
   </div>
 </div>
@@ -327,17 +327,18 @@
   let selectedItem = null;
   let html5QrCode = null;
 
-  // Variabel Web Bluetooth
+  // Variabel koneksi Web Bluetooth ke BluePrint ECO 58
   let btDevice = null;
   let btCharacteristic = null;
 
-  // Daftar UUID layanan GATT umum pada printer thermal Bluetooth (ALGOO / ESC-POS)
-  const PRINTER_SERVICE_UUIDS = [
+  // UUID layanan BLE/GATT umum pada printer thermal seri BluePrint & ESC/POS
+  const BLUEPRINT_SERVICE_UUIDS = [
     "000018f0-0000-1000-8000-00805f9b34fb",
     "0000ff00-0000-1000-8000-00805f9b34fb",
     "0000fee7-0000-1000-8000-00805f9b34fb",
     "49535343-fe7d-4ae5-8fa9-9fafd205e455",
-    "e7810a71-73ae-499d-8c15-faa9aef0c3f2"
+    "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+    "0000fff0-0000-1000-8000-00805f9b34fb"
   ];
 
   window.onload = async () => {
@@ -381,18 +382,18 @@
     document.getElementById("btn-disconnect-bt").classList.toggle("hidden", !isConnected);
   }
 
-  // Hubungkan langsung ke Printer Thermal Bluetooth via Web Bluetooth API
-  async function connectBluetoothPrinter() {
+  // Hubungkan langsung ke BluePrint ECO 58 via Web Bluetooth
+  async function connectBlueprintPrinter() {
     if (!navigator.bluetooth) {
-      alert("Browser Anda tidak mendukung Web Bluetooth. Gunakan Google Chrome terbaru di Android.");
+      alert("Browser tidak mendukung Web Bluetooth. Gunakan Google Chrome terbaru di Android.");
       return;
     }
 
     try {
-      updateBtBadge(false, "Mencari Printer...");
+      updateBtBadge(false, "Mencari BluePrint...");
       btDevice = await navigator.bluetooth.requestDevice({
         acceptAllDevices: true,
-        optionalServices: PRINTER_SERVICE_UUIDS
+        optionalServices: BLUEPRINT_SERVICE_UUIDS
       });
 
       btDevice.addEventListener("gattserverdisconnected", () => {
@@ -416,16 +417,16 @@
       }
 
       if (!writeChar) {
-        throw new Error("Karakteristik cetak tidak ditemukan pada printer ini.");
+        throw new Error("Jalur tulis ESC/POS tidak ditemukan pada perangkat Bluetooth ini.");
       }
 
       btCharacteristic = writeChar;
-      updateBtBadge(true, `Terhubung: ${btDevice.name || "Printer BT"}`);
+      updateBtBadge(true, `Terhubung: ${btDevice.name || "BluePrint ECO 58"}`);
     } catch (err) {
       console.error(err);
       updateBtBadge(false, "BT Terputus");
       if (err.name !== "NotFoundError") {
-        alert("Gagal terhubung ke printer Bluetooth: " + err.message);
+        alert("Gagal terhubung ke BluePrint ECO 58: " + err.message);
       }
     }
   }
@@ -438,7 +439,7 @@
     updateBtBadge(false, "BT Terputus");
   }
 
-  // Kirim byte ESC/POS bertahap (chunk 100 byte) agar buffer Bluetooth printer tidak meluap
+  // Kirim paket ESC/POS per chunk 100 byte agar stabil pada printer thermal 58mm
   async function sendBytesToPrinter(bytes) {
     const chunkSize = 100;
     for (let i = 0; i < bytes.length; i += chunkSize) {
@@ -452,19 +453,19 @@
     }
   }
 
-  // Susun perintah cetak ESC/POS murni tanpa watermark aplikasi pihak ketiga
-  async function printDirectBluetooth() {
+  // Cetak langsung ESC/POS ke BluePrint ECO 58 tanpa aplikasi pihak ketiga / watermark
+  async function printDirectBlueprint() {
     if (!selectedItem) return;
 
     if (!btCharacteristic) {
-      await connectBluetoothPrinter();
+      await connectBlueprintPrinter();
       if (!btCharacteristic) return;
     }
 
     try {
       const storeName = (document.getElementById("store-name").value.trim() || "BRASTAGI SWALAYAN").toUpperCase();
       const paperSize = document.getElementById("paper-size").value;
-      const lineWidth = paperSize === "80mm" ? 48 : 32;
+      const lineWidth = paperSize === "80mm" ? 48 : 32; // Lebar standar Font A untuk 58mm = 32 karakter
 
       const today = new Date();
       const dateStr = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${String(today.getFullYear()).slice(-2)}`;
@@ -477,39 +478,38 @@
       const headerLine = formatTwoCols(storeName, dateStr, lineWidth) + "\n";
       const footerLine = formatTwoCols(selectedItem.barcode || "", isPromo ? "PROMO" : "", lineWidth) + "\n";
 
-      // Perintah ESC/POS
       const ESC = 0x1B;
       const GS = 0x1D;
       const encoder = new TextEncoder();
       const chunks = [];
 
-      // 1. Reset & Init Printer
+      // 1. Inisialisasi / Reset printer
       chunks.push(new Uint8Array([ESC, 0x40]));
 
-      // 2. Header Toko & Tanggal (Rata Kiri, Tebal)
+      // 2. Baris Header Toko & Tanggal (Bold)
       chunks.push(new Uint8Array([ESC, 0x61, 0x00, ESC, 0x45, 0x01]));
       chunks.push(encoder.encode(headerLine));
       chunks.push(new Uint8Array([ESC, 0x45, 0x00]));
       chunks.push(encoder.encode(divider));
 
-      // 3. Nama Barang (Tebal)
+      // 3. Nama Barang (Bold)
       chunks.push(new Uint8Array([ESC, 0x45, 0x01]));
       chunks.push(encoder.encode(cleanAscii(selectedItem.nama) + "\n"));
       chunks.push(new Uint8Array([ESC, 0x45, 0x00]));
 
-      // 4. Harga Normal (Jika Promo)
+      // 4. Harga Normal (Jika ada Harga Promo)
       if (isPromo) {
         chunks.push(encoder.encode(`Normal: Rp${formatNumber(selectedItem.harga_normal)}\n`));
       }
 
-      // 5. Harga Utama (Ukuran Besar Double Height + Double Width, Tebal)
+      // 5. Harga Utama (Ukuran Besar Double Height + Double Width, Bold)
       chunks.push(new Uint8Array([ESC, 0x45, 0x01, GS, 0x21, 0x11]));
       chunks.push(encoder.encode(`Rp${formatNumber(mainPrice)}`));
-      // Kembalikan ukuran font normal untuk satuan
+      // Kembalikan ukuran normal untuk satuan
       chunks.push(new Uint8Array([GS, 0x21, 0x00, ESC, 0x45, 0x00]));
       chunks.push(encoder.encode(`${cleanAscii(unitStr)}\n`));
 
-      // 6. Keterangan Tambahan (Jika ada)
+      // 6. Keterangan (Jika ada)
       if (selectedItem.keterangan) {
         chunks.push(encoder.encode(cleanAscii(selectedItem.keterangan) + "\n"));
       }
@@ -521,7 +521,6 @@
       // 8. Feed kertas 3 baris agar mudah disobek
       chunks.push(new Uint8Array([ESC, 0x64, 0x03]));
 
-      // Gabungkan semua byte dan kirim ke printer
       const totalLength = chunks.reduce((sum, arr) => sum + arr.length, 0);
       const payload = new Uint8Array(totalLength);
       let offset = 0;
@@ -532,7 +531,7 @@
 
       await sendBytesToPrinter(payload);
     } catch (err) {
-      alert("Gagal mencetak ke printer Bluetooth: " + err.message);
+      alert("Gagal mencetak ke BluePrint ECO 58: " + err.message);
     }
   }
 
