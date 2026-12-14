@@ -10,6 +10,10 @@
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --navy: #0b133b;
+      --green: #16803c;
+      --red: #dc2626;
+      --red-dark: #991b1b;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -137,7 +141,7 @@
 
     .result-item:hover { background: #f8fafc; }
 
-    /* Area Preview Label Thermal 58mm */
+    /* ================= DESAIN BARU PREVIEW & CETAK LABEL 58MM ================= */
     .preview-wrapper {
       background: #e2e8f0;
       padding: 14px;
@@ -148,64 +152,244 @@
 
     #thermal-label {
       background: #ffffff;
-      color: #000000;
+      color: #0f172a;
       width: 58mm;
-      padding: 3mm 2.5mm;
-      border: 1px dashed #94a3b8;
+      padding: 2.8mm;
+      border: 2px solid var(--navy);
+      border-radius: 6px;
       font-family: Arial, Helvetica, sans-serif;
     }
 
-    .lbl-store {
-      font-size: 9px;
-      font-weight: bold;
-      text-transform: uppercase;
-      border-bottom: 1px solid #000;
-      padding-bottom: 2px;
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
+    #thermal-label.is-promo {
+      border-color: var(--red);
     }
 
+    /* Header Logo + Tanggal / Badge PROMO */
+    .lbl-header-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 1.4mm 1.8mm;
+      border-radius: 4px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    #thermal-label.is-promo .lbl-header-box {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .lbl-brand-wrap {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .lbl-logo-img {
+      height: 6.2mm;
+      width: auto;
+      max-width: 31mm;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lbl-logo-svg {
+      height: 6.2mm;
+      width: auto;
+      display: none;
+    }
+
+    .lbl-date {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .lbl-promo-pill {
+      display: none;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    #thermal-label.is-promo .lbl-promo-pill {
+      display: inline-block;
+    }
+
+    #thermal-label.is-promo .lbl-date {
+      display: none;
+    }
+
+    .lbl-accent-bar {
+      height: 2.2px;
+      margin: 1.6mm 0 2mm;
+      background: linear-gradient(90deg, var(--navy) 65%, var(--green) 65%);
+    }
+
+    #thermal-label.is-promo .lbl-accent-bar {
+      background: var(--red);
+    }
+
+    /* Nama Barang Besar (Tanpa Kategori) */
     .lbl-name {
-      font-size: 12px;
-      font-weight: bold;
-      line-height: 1.2;
-      margin-bottom: 4px;
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 2mm;
       word-wrap: break-word;
     }
 
+    /* Baris Harga Normal Dicoret & Hemat (Khusus Promo) */
+    .lbl-promo-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      margin-bottom: 1.2mm;
+      gap: 4px;
+    }
+
     .lbl-price-normal {
-      font-size: 11px;
       text-decoration: line-through;
-      color: #333;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 1.4px;
+      color: #64748b;
+    }
+
+    .lbl-hemat {
+      color: var(--red-dark);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Kotak Harga Utama Besar */
+    .lbl-price-box {
+      border: 2px solid var(--navy);
+      background: #f0fdf4;
+      border-radius: 6px;
+      padding: 2mm 2.4mm;
+      margin: 1mm 0;
+    }
+
+    #thermal-label.is-promo .lbl-price-box {
+      border-color: var(--red);
+      background: #fef2f2;
+    }
+
+    .lbl-price-caption {
+      font-size: 8px;
+      font-weight: 900;
+      color: var(--green);
+      letter-spacing: 0.4px;
+      margin-bottom: 1px;
+    }
+
+    #thermal-label.is-promo .lbl-price-caption {
+      color: var(--red-dark);
     }
 
     .lbl-price-main {
-      font-size: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    #p-price {
+      font-size: 27px;
       font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1.1;
-      margin: 2px 0;
+      letter-spacing: -0.6px;
+      line-height: 1.02;
+      color: #0f172a;
+    }
+
+    #thermal-label.is-promo #p-price {
+      color: var(--red-dark);
     }
 
     .lbl-unit {
-      font-size: 10px;
-      font-weight: normal;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
     }
 
-    .lbl-footer {
-      font-size: 9px;
-      margin-top: 4px;
-      padding-top: 2px;
-      border-top: 1px dashed #000;
-      display: flex;
-      justify-content: space-between;
+    #thermal-label.is-promo .lbl-unit {
+      color: var(--red-dark);
     }
 
     .lbl-note {
       font-size: 9px;
-      font-weight: bold;
-      margin-top: 2px;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin-top: 1.5mm;
+    }
+
+    /* Footer Barcode */
+    .lbl-footer {
+      margin-top: 2mm;
+      padding-top: 1.6mm;
+      border-top: 1px dashed #0f172a;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    #thermal-label.is-promo .lbl-footer {
+      border-top-color: var(--red);
+    }
+
+    .lbl-barcode-caption {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    #p-barcode {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 11px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.3px;
+    }
+
+    .lbl-reguler-pill {
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid var(--green);
+      white-space: nowrap;
+    }
+
+    #thermal-label.is-promo .lbl-reguler-pill {
+      display: none;
+    }
+
+    .lbl-promo-date {
+      display: none;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    #thermal-label.is-promo .lbl-promo-date {
+      display: inline-block;
     }
 
     .hint-text {
@@ -227,7 +411,7 @@
         position: fixed;
         left: 0;
         top: 0;
-        border: none;
+        border-radius: 0;
         margin: 0;
       }
     }
@@ -292,19 +476,59 @@
     <label>Preview Hasil Cetak Thermal (58mm)</label>
     <div class="preview-wrapper">
       <div id="thermal-label">
-        <div class="lbl-store">
-          <span id="p-store">BRASTAGI SWALAYAN</span>
-          <span id="p-date"></span>
+        <!-- Header Logo Brastagi Swalayan + Tanggal / Badge PROMO -->
+        <div class="lbl-header-box">
+          <div class="lbl-brand-wrap">
+            <img
+              id="p-logo-img"
+              class="lbl-logo-img"
+              src="logo-brastagi.jpeg"
+              alt="BRASTAGI SWALAYAN"
+              onerror="fallbackLogoSvg()"
+            />
+            <svg id="p-logo-svg" class="lbl-logo-svg" viewBox="0 0 185 44" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 14 H10 Q6 14 6 20 Q6 28 16 28 H28 Q33 28 35 22 L40 9 H49" fill="none" stroke="#0b133b" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M40 9 H49" fill="none" stroke="#16803c" stroke-width="4.2" stroke-linecap="round"/>
+              <circle cx="15" cy="35" r="4.5" fill="#16803c"/>
+              <circle cx="28" cy="35" r="4.5" fill="#16803c"/>
+              <text x="56" y="22" font-size="17" font-weight="900" fill="#0b133b">BRASTAGI</text>
+              <text x="57" y="36" font-size="11.5" font-weight="800" font-style="italic" fill="#16803c">SWALAYAN</text>
+            </svg>
+          </div>
+          <span id="p-date" class="lbl-date"></span>
+          <span class="lbl-promo-pill">PROMO</span>
         </div>
+
+        <div class="lbl-accent-bar"></div>
+
+        <!-- Nama Barang Besar (Tanpa Kategori) -->
         <div id="p-name" class="lbl-name">NAMA BARANG</div>
-        <div id="p-normal-wrap" class="lbl-price-normal hidden">Rp0</div>
-        <div class="lbl-price-main">
-          <span id="p-price">Rp0</span> <span id="p-unit" class="lbl-unit">/Pcs</span>
+
+        <!-- Baris Harga Normal Dicoret & Hemat (Muncul saat Promo) -->
+        <div id="p-promo-meta" class="lbl-promo-meta hidden">
+          <span id="p-normal-wrap" class="lbl-price-normal">Normal: Rp0</span>
+          <span id="p-hemat" class="lbl-hemat">HEMAT Rp0</span>
         </div>
+
+        <!-- Kotak Harga Utama Besar -->
+        <div class="lbl-price-box">
+          <div id="p-price-caption" class="lbl-price-caption">HARGA NORMAL</div>
+          <div class="lbl-price-main">
+            <span id="p-price">Rp0</span>
+            <span id="p-unit" class="lbl-unit">/Pcs</span>
+          </div>
+        </div>
+
         <div id="p-note" class="lbl-note hidden"></div>
+
+        <!-- Footer Barcode -->
         <div class="lbl-footer">
-          <span id="p-barcode">0000000000000</span>
-          <span id="p-promo-tag"></span>
+          <div>
+            <div class="lbl-barcode-caption">BARCODE:</div>
+            <div id="p-barcode">0000000000000</div>
+          </div>
+          <span class="lbl-reguler-pill">REGULER</span>
+          <span id="p-promo-date" class="lbl-promo-date"></span>
         </div>
       </div>
     </div>
@@ -316,7 +540,7 @@
       <button class="btn-secondary" onclick="window.print()" style="font-size:12px; padding:8px;">Print via Dialog Sistem Android</button>
     </div>
     <div class="hint-text">
-      * Pastikan Bluetooth & Lokasi (GPS) HP aktif. Tekan <b>Hubungkan BluePrint BT</b> dan pilih perangkat BluePrint ECO 58.
+      * Pastikan Bluetooth & Lokasi (GPS) HP aktif. Simpan <b>logo-brastagi.jpeg</b> di folder yang sama dengan file HTML ini agar logo tampil tajam.
     </div>
   </div>
 </div>
@@ -340,6 +564,11 @@
     "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
     "0000fff0-0000-1000-8000-00805f9b34fb"
   ];
+
+  function fallbackLogoSvg() {
+    document.getElementById("p-logo-img").style.display = "none";
+    document.getElementById("p-logo-svg").style.display = "block";
+  }
 
   window.onload = async () => {
     const savedUrl = localStorage.getItem("gs_api_url") || DEFAULT_API_URL;
@@ -453,7 +682,7 @@
     }
   }
 
-  // Cetak langsung ESC/POS ke BluePrint ECO 58 tanpa aplikasi pihak ketiga / watermark
+  // Cetak langsung ESC/POS ke BluePrint ECO 58 (Nama Barang & Harga Ukuran Besar)
   async function printDirectBlueprint() {
     if (!selectedItem) return;
 
@@ -472,11 +701,12 @@
 
       const isPromo = selectedItem.harga_promo && selectedItem.harga_promo > 0 && selectedItem.harga_promo < selectedItem.harga_normal;
       const mainPrice = isPromo ? selectedItem.harga_promo : selectedItem.harga_normal;
+      const hemat = isPromo ? Math.max(0, selectedItem.harga_normal - selectedItem.harga_promo) : 0;
       const unitStr = selectedItem.satuan ? `/${selectedItem.satuan}` : "";
 
       const divider = "-".repeat(lineWidth) + "\n";
-      const headerLine = formatTwoCols(storeName, dateStr, lineWidth) + "\n";
-      const footerLine = formatTwoCols(selectedItem.barcode || "", isPromo ? "PROMO" : "", lineWidth) + "\n";
+      const headerLine = formatTwoCols(storeName, isPromo ? "PROMO" : dateStr, lineWidth) + "\n";
+      const footerLine = formatTwoCols(`BC: ${selectedItem.barcode || "-"}`, isPromo ? dateStr : "REGULER", lineWidth) + "\n";
 
       const ESC = 0x1B;
       const GS = 0x1D;
@@ -486,39 +716,51 @@
       // 1. Inisialisasi / Reset printer
       chunks.push(new Uint8Array([ESC, 0x40]));
 
-      // 2. Baris Header Toko & Tanggal (Bold)
+      // 2. Baris Header Toko & Tanggal / PROMO (Bold)
       chunks.push(new Uint8Array([ESC, 0x61, 0x00, ESC, 0x45, 0x01]));
       chunks.push(encoder.encode(headerLine));
       chunks.push(new Uint8Array([ESC, 0x45, 0x00]));
       chunks.push(encoder.encode(divider));
 
-      // 3. Nama Barang (Bold)
-      chunks.push(new Uint8Array([ESC, 0x45, 0x01]));
-      chunks.push(encoder.encode(cleanAscii(selectedItem.nama) + "\n"));
-      chunks.push(new Uint8Array([ESC, 0x45, 0x00]));
+      // 3. Nama Barang Ukuran Besar (Double Height + Double Width, Bold, Tanpa Kategori)
+      chunks.push(new Uint8Array([ESC, 0x45, 0x01, GS, 0x21, 0x11]));
+      chunks.push(encoder.encode(cleanAscii(selectedItem.nama).toUpperCase() + "\n"));
+      chunks.push(new Uint8Array([GS, 0x21, 0x00, ESC, 0x45, 0x00]));
+      chunks.push(encoder.encode("\n"));
 
-      // 4. Harga Normal (Jika ada Harga Promo)
+      // 4. Harga Normal & Selisih Hemat (Jika ada Harga Promo)
       if (isPromo) {
-        chunks.push(encoder.encode(`Normal: Rp${formatNumber(selectedItem.harga_normal)}\n`));
+        const promoMetaLine = formatTwoCols(
+          `Normal: Rp${formatNumber(selectedItem.harga_normal)}`,
+          `HEMAT Rp${formatNumber(hemat)}`,
+          lineWidth
+        ) + "\n";
+        chunks.push(new Uint8Array([ESC, 0x45, 0x01]));
+        chunks.push(encoder.encode(promoMetaLine));
+        chunks.push(new Uint8Array([ESC, 0x45, 0x00]));
       }
 
-      // 5. Harga Utama (Ukuran Besar Double Height + Double Width, Bold)
-      chunks.push(new Uint8Array([ESC, 0x45, 0x01, GS, 0x21, 0x11]));
+      // 5. Keterangan Harga (HARGA NORMAL / HARGA SPESIAL)
+      chunks.push(new Uint8Array([ESC, 0x45, 0x01]));
+      chunks.push(encoder.encode(isPromo ? "HARGA SPESIAL:\n" : "HARGA NORMAL:\n"));
+
+      // 6. Nominal Harga Utama Ukuran Sangat Besar (Double Height + Double Width, Bold)
+      chunks.push(new Uint8Array([GS, 0x21, 0x11]));
       chunks.push(encoder.encode(`Rp${formatNumber(mainPrice)}`));
       // Kembalikan ukuran normal untuk satuan
       chunks.push(new Uint8Array([GS, 0x21, 0x00, ESC, 0x45, 0x00]));
       chunks.push(encoder.encode(`${cleanAscii(unitStr)}\n`));
 
-      // 6. Keterangan (Jika ada)
+      // 7. Keterangan Tambahan (Jika ada)
       if (selectedItem.keterangan) {
         chunks.push(encoder.encode(cleanAscii(selectedItem.keterangan) + "\n"));
       }
 
-      // 7. Garis & Barcode Footer
+      // 8. Garis & Barcode Footer
       chunks.push(encoder.encode(divider));
       chunks.push(encoder.encode(footerLine));
 
-      // 8. Feed kertas 3 baris agar mudah disobek
+      // 9. Feed kertas 3 baris agar mudah disobek
       chunks.push(new Uint8Array([ESC, 0x64, 0x03]));
 
       const totalLength = chunks.reduce((sum, arr) => sum + arr.length, 0);
@@ -652,24 +894,33 @@
     const today = new Date();
     const dateStr = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${String(today.getFullYear()).slice(-2)}`;
 
-    document.getElementById("p-store").textContent = storeName;
+    const labelEl = document.getElementById("thermal-label");
     document.getElementById("p-date").textContent = dateStr;
+    document.getElementById("p-promo-date").textContent = dateStr;
     document.getElementById("p-name").textContent = selectedItem.nama;
     document.getElementById("p-barcode").textContent = selectedItem.barcode;
     document.getElementById("p-unit").textContent = selectedItem.satuan ? `/${selectedItem.satuan}` : "";
 
+    const promoMeta = document.getElementById("p-promo-meta");
     const normalWrap = document.getElementById("p-normal-wrap");
-    const promoTag = document.getElementById("p-promo-tag");
+    const hematEl = document.getElementById("p-hemat");
+    const priceCaption = document.getElementById("p-price-caption");
 
-    if (selectedItem.harga_promo && selectedItem.harga_promo > 0 && selectedItem.harga_promo < selectedItem.harga_normal) {
-      normalWrap.textContent = `Rp${formatNumber(selectedItem.harga_normal)}`;
-      normalWrap.classList.remove("hidden");
+    const isPromo = selectedItem.harga_promo && selectedItem.harga_promo > 0 && selectedItem.harga_promo < selectedItem.harga_normal;
+
+    if (isPromo) {
+      const hemat = Math.max(0, selectedItem.harga_normal - selectedItem.harga_promo);
+      labelEl.classList.add("is-promo");
+      promoMeta.classList.remove("hidden");
+      normalWrap.textContent = `Normal: Rp${formatNumber(selectedItem.harga_normal)}`;
+      hematEl.textContent = `HEMAT Rp${formatNumber(hemat)}`;
+      priceCaption.textContent = "HARGA SPESIAL";
       document.getElementById("p-price").textContent = `Rp${formatNumber(selectedItem.harga_promo)}`;
-      promoTag.textContent = "PROMO";
     } else {
-      normalWrap.classList.add("hidden");
+      labelEl.classList.remove("is-promo");
+      promoMeta.classList.add("hidden");
+      priceCaption.textContent = "HARGA NORMAL";
       document.getElementById("p-price").textContent = `Rp${formatNumber(selectedItem.harga_normal)}`;
-      promoTag.textContent = "";
     }
 
     const noteEl = document.getElementById("p-note");
